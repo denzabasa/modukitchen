@@ -155,3 +155,81 @@ Resolved by removing the trailing comma.
 ### Next Lesson
 
 Lesson 10: Projects Collection and Entity Relationships.
+## Lesson 10 — Projects Collection and Entity Relationships
+
+**Status:** Development completed — comprehensive automated testing deferred.
+
+### Implemented
+
+- Enhanced Media collection with image resizing, cropping and focal point support.
+- Implemented Projects collection with automatic slug generation.
+- Configured single-value and multi-value relationships.
+- Implemented category filtering and relationship restrictions.
+- Configured featured images and project galleries.
+- Implemented drafts, publishing and content versioning.
+- Created sample project content.
+- Explored REST API and GraphQL relationship queries.
+- Explored PostgreSQL relationship architecture.
+- Implemented reusable testing fixtures.
+- Isolated test media storage from development media storage.
+
+### Technical findings
+
+- Payload integration tests involving file uploads require a compatible Node.js testing environment.
+- Relationship population is controlled through the `depth` parameter.
+- Payload Local API provides direct server-side access to CMS content.
+- Collection access control and field validation serve different purposes.
+
+### Verification
+
+- TypeScript: Passed
+- ESLint: Passed
+- Production build: Passed
+
+### Deferred work
+
+- Comprehensive relationship integration tests.
+- Automated publishing and access control tests.
+- Automated filtering and gallery tests.
+- Full regression testing.
+
+Comprehensive automated testing will resume after the core ModuKitchen features have been implemented. Critical functionality and security checks will continue during development.
+
+### Next lesson
+
+Lesson 11 — Kitchen Designs Collection.
+
+## Lesson 11 — Kitchen Designs Collection
+
+**Status:** Completed
+
+### Implemented
+
+- Kitchen Designs collection for the modular kitchen catalogue.
+- Reusable automatic slug generation.
+- Kitchen style and layout relationships.
+- Featured images and image galleries.
+- Repeatable key features.
+- Optional indicative pricing in PHP.
+- Estimated installation duration.
+- Relationships to completed projects.
+- Drafts, publishing and version history.
+- Sample kitchen design content.
+
+### Verification
+
+- Payload type generation.
+- TypeScript and ESLint checks.
+- Manual REST API verification.
+- Relationship population and filtering.
+- Public access restrictions.
+
+### Deferred work
+
+- Comprehensive automated testing.
+- Materials and finishes relationships.
+- Frontend catalogue and detail pages.
+
+### Next lesson
+
+Lesson 12 — Materials and Finishes Collection.

@@ -202,3 +202,24 @@ Images are processed using Sharp, with enlargement disabled.
 Projects reference Categories and Media through Payload relationship and upload fields.
 
 Public project queries must enforce published content access restrictions. Server-side public queries using the Local API must explicitly disable access overrides.
+
+## Kitchen Designs Collection
+
+The Kitchen Designs collection manages available modular kitchen design concepts for prospective customers.
+
+Unlike Projects, which represent completed installations, Kitchen Designs represent available design configurations.
+
+### Relationships
+
+- Categories: Kitchen styles and layouts.
+- Media: Featured images and galleries.
+- Projects: Related completed installations.
+- Materials: To be implemented in Lesson 12.
+
+### Business rules
+
+- Pricing is optional and indicative.
+- The application uses PHP as its initial display currency.
+- Customers request personalised quotations rather than purchasing designs directly.
+- Anonymous users can only access published designs.
+- Slugs are automatically generated and remain stable when titles change.

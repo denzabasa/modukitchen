@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     categories: Category;
     projects: Project;
+    'kitchen-designs': KitchenDesign;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'kitchen-designs': KitchenDesignsSelect<false> | KitchenDesignsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -283,6 +285,72 @@ export interface Project {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kitchen-designs".
+ */
+export interface KitchenDesign {
+  id: number;
+  title: string;
+  /**
+   * Automatically generated from the title if left empty.
+   */
+  slug: string;
+  /**
+   * A short summary displayed on kitchen design cards.
+   */
+  excerpt: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  featuredImage: number | Media;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  kitchenStyles: (number | Category)[];
+  kitchenLayout: number | Category;
+  keyFeatures?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Indicative starting price in PHP. Leave empty for quotation-only pricing.
+   */
+  startingPrice?: number | null;
+  /**
+   * Example: 2–3 weeks.
+   */
+  estimatedInstallationTime?: string | null;
+  /**
+   * Completed projects showcasing similar kitchen designs.
+   */
+  relatedProjects?: (number | Project)[] | null;
+  /**
+   * Feature this design in selected areas of the website.
+   */
+  isFeatured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -320,6 +388,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'kitchen-designs';
+        value: number | KitchenDesign;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -484,6 +556,39 @@ export interface ProjectsSelect<T extends boolean = true> {
   projectType?: T;
   location?: T;
   completionDate?: T;
+  isFeatured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kitchen-designs_select".
+ */
+export interface KitchenDesignsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  description?: T;
+  featuredImage?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  kitchenStyles?: T;
+  kitchenLayout?: T;
+  keyFeatures?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  startingPrice?: T;
+  estimatedInstallationTime?: T;
+  relatedProjects?: T;
   isFeatured?: T;
   updatedAt?: T;
   createdAt?: T;
