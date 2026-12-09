@@ -159,6 +159,21 @@ export const Projects: CollectionConfig = {
       },
     },
     {
+      name: 'materials',
+      type: 'relationship',
+      relationTo: 'materials',
+      hasMany: true,
+      filterOptions: {
+        isActive: {
+          equals: true,
+        },
+      },
+      admin: {
+        description:
+          'Materials and finishes used in this completed project.',
+      },
+    },
+    {
       name: 'location',
       type: 'text',
       admin: {

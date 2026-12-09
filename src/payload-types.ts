@@ -273,78 +273,16 @@ export interface Project {
   kitchenLayout: number | Category;
   projectType: number | Category;
   /**
+   * Materials and finishes used in this completed project.
+   */
+  materials?: (number | Material)[] | null;
+  /**
    * City or general location of the project.
    */
   location?: string | null;
   completionDate?: string | null;
   /**
    * Feature this project in selected areas of the website.
-   */
-  isFeatured?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "kitchen-designs".
- */
-export interface KitchenDesign {
-  id: number;
-  title: string;
-  /**
-   * Automatically generated from the title if left empty.
-   */
-  slug: string;
-  /**
-   * A short summary displayed on kitchen design cards.
-   */
-  excerpt: string;
-  description: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  featuredImage: number | Media;
-  gallery?:
-    | {
-        image: number | Media;
-        caption?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  kitchenStyles: (number | Category)[];
-  kitchenLayout: number | Category;
-  keyFeatures?:
-    | {
-        feature: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Indicative starting price in PHP. Leave empty for quotation-only pricing.
-   */
-  startingPrice?: number | null;
-  /**
-   * Example: 2–3 weeks.
-   */
-  estimatedInstallationTime?: string | null;
-  /**
-   * Completed projects showcasing similar kitchen designs.
-   */
-  relatedProjects?: (number | Project)[] | null;
-  /**
-   * Feature this design in selected areas of the website.
    */
   isFeatured?: boolean | null;
   updatedAt: string;
@@ -395,6 +333,76 @@ export interface Material {
   isActive?: boolean | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kitchen-designs".
+ */
+export interface KitchenDesign {
+  id: number;
+  title: string;
+  /**
+   * Automatically generated from the title if left empty.
+   */
+  slug: string;
+  /**
+   * A short summary displayed on kitchen design cards.
+   */
+  excerpt: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  featuredImage: number | Media;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  kitchenStyles: (number | Category)[];
+  kitchenLayout: number | Category;
+  keyFeatures?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Recommended materials and finishes for this kitchen design.
+   */
+  materials?: (number | Material)[] | null;
+  /**
+   * Indicative starting price in PHP. Leave empty for quotation-only pricing.
+   */
+  startingPrice?: number | null;
+  /**
+   * Example: 2–3 weeks.
+   */
+  estimatedInstallationTime?: string | null;
+  /**
+   * Completed projects showcasing similar kitchen designs.
+   */
+  relatedProjects?: (number | Project)[] | null;
+  /**
+   * Feature this design in selected areas of the website.
+   */
+  isFeatured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -605,6 +613,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   kitchenStyles?: T;
   kitchenLayout?: T;
   projectType?: T;
+  materials?: T;
   location?: T;
   completionDate?: T;
   isFeatured?: T;
@@ -637,6 +646,7 @@ export interface KitchenDesignsSelect<T extends boolean = true> {
         feature?: T;
         id?: T;
       };
+  materials?: T;
   startingPrice?: T;
   estimatedInstallationTime?: T;
   relatedProjects?: T;

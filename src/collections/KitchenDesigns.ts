@@ -158,6 +158,21 @@ export const KitchenDesigns: CollectionConfig = {
       ],
     },
     {
+      name: 'materials',
+      type: 'relationship',
+      relationTo: 'materials',
+      hasMany: true,
+      filterOptions: {
+        isActive: {
+          equals: true,
+        },
+      },
+      admin: {
+        description:
+          'Recommended materials and finishes for this kitchen design.',
+      },
+    },
+    {
       name: 'startingPrice',
       type: 'number',
       min: 0,

@@ -223,3 +223,30 @@ Unlike Projects, which represent completed installations, Kitchen Designs repres
 - Customers request personalised quotations rather than purchasing designs directly.
 - Anonymous users can only access published designs.
 - Slugs are automatically generated and remain stable when titles change.
+
+## Materials and Finishes Collection
+
+The Materials collection provides a centralised catalogue of reusable kitchen materials, finishes and hardware.
+
+### Classification
+
+Material types are managed through the Categories collection using the material-type discriminator.
+
+### Relationships
+
+- Categories: Material classification.
+- Media: Swatch images and galleries.
+- Projects: Materials used in completed installations.
+- Kitchen Designs: Recommended materials for available kitchen configurations.
+
+Projects and Kitchen Designs reference Materials through optional many-to-many relationships.
+
+### Architectural decisions
+
+- Materials are managed as reusable reference data.
+- Active status controls public availability instead of drafts and versioning.
+- Specifications use flexible label-value arrays.
+- Finish options are developer-managed select values.
+- Material classifications are editor-managed relationships.
+- Deactivating a material does not automatically remove existing references.
+- Public frontend queries must respect collection access controls and handle unavailable relationships.

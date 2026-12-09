@@ -233,3 +233,45 @@ Lesson 11 — Kitchen Designs Collection.
 ### Next lesson
 
 Lesson 12 — Materials and Finishes Collection.
+
+## Lesson 12 — Materials and Finishes Collection
+
+**Status:** Completed
+
+### Implemented
+
+- Centralised Materials and Finishes collection.
+- Extended Categories with the material-type classification.
+- Material swatch images and optional galleries.
+- Material composition, finish and colour attributes.
+- Flexible label-value specification fields.
+- Active and featured material management.
+- Many-to-many relationships between Materials, Projects and Kitchen Designs.
+- Sample material content.
+
+### Technical learnings
+
+- Reusing reference data across multiple collections.
+- Choosing between select and relationship fields.
+- Modelling flexible specifications using array fields.
+- Extending existing PostgreSQL relationship tables.
+- Handling inactive referenced documents.
+
+### Verification
+
+- Payload type generation.
+- TypeScript and ESLint checks.
+- Manual REST API filtering.
+- Relationship population.
+- Anonymous access restrictions.
+- PostgreSQL schema inspection.
+
+### Deferred work
+
+- Comprehensive automated testing.
+- Frontend materials catalogue.
+- Material filtering and presentation components.
+
+### Next lesson
+
+Lesson 13 — Services Collection.
