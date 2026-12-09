@@ -10,6 +10,7 @@ import { Media } from './collections/Media'
 import { Categories } from './collections/Categories'
 import { Projects } from './collections/Projects'
 import { KitchenDesigns } from './collections/KitchenDesigns'
+import { Materials } from './collections/Materials'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -27,6 +28,7 @@ export default buildConfig({
     Categories,
     Projects,
     KitchenDesigns,
+    Materials,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

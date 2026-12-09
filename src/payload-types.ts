@@ -72,6 +72,7 @@ export interface Config {
     categories: Category;
     projects: Project;
     'kitchen-designs': KitchenDesign;
+    materials: Material;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'kitchen-designs': KitchenDesignsSelect<false> | KitchenDesignsSelect<true>;
+    materials: MaterialsSelect<false> | MaterialsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -221,7 +223,7 @@ export interface Category {
    */
   slug: string;
   description?: string | null;
-  type: 'kitchen-style' | 'kitchen-layout' | 'project-type';
+  type: 'kitchen-style' | 'kitchen-layout' | 'project-type' | 'material-type';
   isActive?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -351,6 +353,51 @@ export interface KitchenDesign {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "materials".
+ */
+export interface Material {
+  id: number;
+  name: string;
+  /**
+   * Automatically generated from the name if left empty.
+   */
+  slug: string;
+  materialType: number | Category;
+  description?: string | null;
+  /**
+   * A close-up image representing the material colour and texture.
+   */
+  swatchImage: number | Media;
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Example: Laminate, quartz, granite or stainless steel.
+   */
+  composition?: string | null;
+  finish?: ('matte' | 'gloss' | 'satin' | 'textured' | 'polished' | 'brushed') | null;
+  /**
+   * Human-readable colour name, such as Natural Oak or Warm White.
+   */
+  colour?: string | null;
+  specifications?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  isFeatured?: boolean | null;
+  isActive?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -392,6 +439,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'kitchen-designs';
         value: number | KitchenDesign;
+      } | null)
+    | ({
+        relationTo: 'materials';
+        value: number | Material;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -593,6 +644,38 @@ export interface KitchenDesignsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "materials_select".
+ */
+export interface MaterialsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  materialType?: T;
+  description?: T;
+  swatchImage?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  composition?: T;
+  finish?: T;
+  colour?: T;
+  specifications?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  isFeatured?: T;
+  isActive?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

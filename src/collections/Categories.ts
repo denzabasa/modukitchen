@@ -95,6 +95,10 @@ export const Categories: CollectionConfig = {
           label: 'Project Type',
           value: 'project-type',
         },
+        {
+          label: 'Material Type',
+          value: 'material-type',
+        },
       ],
     },
     {
