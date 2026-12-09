@@ -11,6 +11,8 @@ import { Categories } from './collections/Categories'
 import { Projects } from './collections/Projects'
 import { KitchenDesigns } from './collections/KitchenDesigns'
 import { Materials } from './collections/Materials'
+import { Services } from './collections/Services'
+import { Testimonials } from './collections/Testimonials'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -29,6 +31,8 @@ export default buildConfig({
     Projects,
     KitchenDesigns,
     Materials,
+    Services,
+    Testimonials,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

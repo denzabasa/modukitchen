@@ -275,3 +275,94 @@ Lesson 12 — Materials and Finishes Collection.
 ### Next lesson
 
 Lesson 13 — Services Collection.
+
+## Lesson 13 — Services Collection
+
+**Status:** Completed
+
+### Implemented
+
+- Services collection with automatic slug generation.
+- Featured images and rich text descriptions.
+- CMS-controlled service icon selection.
+- Repeatable service features.
+- Repeatable service process steps.
+- Relationships to completed projects.
+- Editor-controlled content ordering.
+- Featured service management.
+- Drafts, publishing and version history.
+- Four sample service documents.
+
+### Technical learnings
+
+- Collection-level default sorting.
+- Weight-based content ordering.
+- CMS-controlled frontend icon mapping.
+- Repeatable structured content using array fields.
+
+### Verification
+
+- Payload type generation.
+- TypeScript and ESLint checks.
+- Manual REST API verification.
+- Default and explicit sorting.
+- Featured service filtering.
+- Anonymous access restrictions.
+
+### Deferred work
+
+- Comprehensive automated testing.
+- Frontend service cards and detail pages.
+- Lucide React icon mapping utility.
+
+### Next lesson
+
+Lesson 14 — Testimonials Collection.
+
+## Lesson 14 — Testimonials Collection
+
+**Status:** Completed
+
+### Implemented
+
+- Testimonials collection with customer information.
+- Optional customer photos.
+- Customer rating validation.
+- Relationships to completed projects.
+- Review source classification.
+- Conditional source URL visibility and validation.
+- Editor-controlled content ordering.
+- Featured testimonial management.
+- Drafts, publishing and version history.
+- Three fictional sample testimonials.
+
+### Technical learnings
+
+- Conditional field visibility using admin.condition.
+- Accessing sibling field values.
+- Conditional field validation.
+- HTTP and HTTPS URL validation.
+- Integer-based rating validation.
+- Reverse relationship queries.
+- Privacy considerations for publicly accessible customer photos.
+
+### Verification
+
+- Payload type generation.
+- TypeScript and ESLint checks.
+- Manual REST API verification.
+- Featured testimonial filtering.
+- Project-based testimonial filtering.
+- Rating and conditional URL validation.
+- Anonymous access restrictions.
+
+### Deferred work
+
+- Comprehensive automated testing.
+- Frontend testimonial carousel.
+- Customer initials fallback.
+- Production review consent and authenticity verification.
+
+### Next lesson
+
+Lesson 15 — Inquiries and Quotation Management.

@@ -73,6 +73,8 @@ export interface Config {
     projects: Project;
     'kitchen-designs': KitchenDesign;
     materials: Material;
+    services: Service;
+    testimonials: Testimonial;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +88,8 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'kitchen-designs': KitchenDesignsSelect<false> | KitchenDesignsSelect<true>;
     materials: MaterialsSelect<false> | MaterialsSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -406,6 +410,112 @@ export interface KitchenDesign {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  /**
+   * Automatically generated from the title if left empty.
+   */
+  slug: string;
+  /**
+   * A short summary displayed on service cards.
+   */
+  excerpt: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  featuredImage: number | Media;
+  /**
+   * Icon displayed on service cards and sections.
+   */
+  icon: 'pencil-ruler' | 'layout-grid' | 'hammer' | 'swatch-book' | 'messages-square' | 'wrench';
+  features?:
+    | {
+        feature: string;
+        id?: string | null;
+      }[]
+    | null;
+  processSteps?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  relatedProjects?: (number | Project)[] | null;
+  /**
+   * Lower numbers appear first in service listings.
+   */
+  sortOrder: number;
+  /**
+   * Feature this service in selected website sections.
+   */
+  isFeatured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  customerName: string;
+  /**
+   * Example: Cebu City, Philippines.
+   */
+  customerLocation?: string | null;
+  /**
+   * Optional customer photo. Only upload with customer permission.
+   */
+  customerPhoto?: (number | null) | Media;
+  /**
+   * Customer feedback displayed on the website.
+   */
+  testimonial: string;
+  /**
+   * Customer rating from 1 to 5 stars.
+   */
+  rating: number;
+  /**
+   * Optional completed project associated with this testimonial.
+   */
+  project?: (number | null) | Project;
+  source: 'direct' | 'google' | 'facebook' | 'other';
+  /**
+   * Link to the original external customer review.
+   */
+  sourceURL?: string | null;
+  testimonialDate?: string | null;
+  /**
+   * Lower numbers appear first in testimonial listings.
+   */
+  sortOrder: number;
+  /**
+   * Display this testimonial in featured website sections.
+   */
+  isFeatured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -451,6 +561,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'materials';
         value: number | Material;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -686,6 +804,57 @@ export interface MaterialsSelect<T extends boolean = true> {
   isActive?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  description?: T;
+  featuredImage?: T;
+  icon?: T;
+  features?:
+    | T
+    | {
+        feature?: T;
+        id?: T;
+      };
+  processSteps?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  relatedProjects?: T;
+  sortOrder?: T;
+  isFeatured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  customerName?: T;
+  customerLocation?: T;
+  customerPhoto?: T;
+  testimonial?: T;
+  rating?: T;
+  project?: T;
+  source?: T;
+  sourceURL?: T;
+  testimonialDate?: T;
+  sortOrder?: T;
+  isFeatured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

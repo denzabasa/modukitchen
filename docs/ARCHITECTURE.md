@@ -250,3 +250,45 @@ Projects and Kitchen Designs reference Materials through optional many-to-many r
 - Material classifications are editor-managed relationships.
 - Deactivating a material does not automatically remove existing references.
 - Public frontend queries must respect collection access controls and handle unavailable relationships.
+
+## Services Collection
+
+The Services collection manages the professional services offered by ModuKitchen.
+
+### Relationships
+
+- Media: Featured service images.
+- Projects: Related completed installations.
+
+### Architectural decisions
+
+- Services support drafts, publishing and version history.
+- Service icons are selected through a controlled vocabulary and will be mapped to frontend components.
+- Features and process steps use repeatable array fields.
+- Content ordering is managed through a numeric sortOrder field.
+- Sort order values use increments of ten to allow additional services to be inserted between existing records.
+- Public frontend queries must respect collection access controls.
+- Featured services can be displayed in reusable homepage and landing page blocks.
+
+## Testimonials Collection
+
+The Testimonials collection manages customer feedback associated with ModuKitchen services and completed installations.
+
+### Relationships
+
+- Media: Optional customer photos.
+- Projects: Optional completed project association.
+
+### Architectural decisions
+
+- Testimonials support drafts, publishing and version history.
+- Individual testimonial detail pages are not required, so slugs are omitted.
+- Customer ratings must be whole numbers between one and five.
+- Review sources use a controlled select vocabulary.
+- External review URLs are conditionally displayed and validated.
+- Google and Facebook review sources require a source URL.
+- Conditional administration field visibility is not a security mechanism.
+- Numeric sortOrder values control frontend display order.
+- Project-specific testimonials are retrieved through reverse relationship queries.
+- Customer photos are optional and require permission for public use.
+- Sample testimonials are fictional development content and must not be represented as authentic customer reviews.
