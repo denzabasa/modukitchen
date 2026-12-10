@@ -25,6 +25,7 @@ import { Pages } from './collections/Pages'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+const isVercel = process.env.VERCEL === '1'
 
 export default buildConfig({
   admin: {
@@ -61,8 +62,10 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  email: nodemailerAdapter({
-    defaultFromAddress:
+  email: isVercel
+  ? undefined
+  : nodemailerAdapter({
+      defaultFromAddress:
       process.env.EMAIL_FROM_ADDRESS ||
       'hello@modukitchen.example',
 
