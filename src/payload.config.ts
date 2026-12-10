@@ -4,6 +4,7 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -13,6 +14,8 @@ import { KitchenDesigns } from './collections/KitchenDesigns'
 import { Materials } from './collections/Materials'
 import { Services } from './collections/Services'
 import { Testimonials } from './collections/Testimonials'
+import { InquiryAttachments } from './collections/InquiryAttachments'
+import { Inquiries } from './collections/Inquiries'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -33,6 +36,8 @@ export default buildConfig({
     Materials,
     Services,
     Testimonials,
+    InquiryAttachments,
+    Inquiries,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -42,6 +47,24 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+    },
+  }),
+  email: nodemailerAdapter({
+    defaultFromAddress:
+      process.env.EMAIL_FROM_ADDRESS ||
+      'hello@modukitchen.example',
+
+    defaultFromName:
+      process.env.EMAIL_FROM_NAME ||
+      'ModuKitchen',
+
+    transportOptions: {
+      host: process.env.SMTP_HOST || '127.0.0.1',
+      port: Number(process.env.SMTP_PORT || 1030),
+      secure: process.env.SMTP_SECURE === 'true',
+      connectionTimeout: 5000,
+      greetingTimeout: 5000,
+      socketTimeout: 10000,
     },
   }),
   sharp,

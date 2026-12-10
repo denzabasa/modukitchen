@@ -75,6 +75,8 @@ export interface Config {
     materials: Material;
     services: Service;
     testimonials: Testimonial;
+    'inquiry-attachments': InquiryAttachment;
+    inquiries: Inquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +92,8 @@ export interface Config {
     materials: MaterialsSelect<false> | MaterialsSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'inquiry-attachments': InquiryAttachmentsSelect<false> | InquiryAttachmentsSelect<true>;
+    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -516,6 +520,70 @@ export interface Testimonial {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-attachments".
+ */
+export interface InquiryAttachment {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries".
+ */
+export interface Inquiry {
+  id: number;
+  referenceNumber: string;
+  status: 'new' | 'contacted' | 'quotation-sent' | 'approved' | 'closed';
+  fullName: string;
+  email: string;
+  phone: string;
+  location: string;
+  privacyConsent: boolean;
+  kitchenLayout?: (number | null) | Category;
+  kitchenDesign?: (number | null) | KitchenDesign;
+  budget: 'below-100k' | '100k-150k' | '150k-300k' | '300k-500k' | '500k-plus' | 'not-sure';
+  requirements: string;
+  /**
+   * Private customer reference images.
+   */
+  attachments?: (number | InquiryAttachment)[] | null;
+  /**
+   * Staff member responsible for this inquiry.
+   */
+  assignedTo?: (number | null) | User;
+  /**
+   * Indicative quotation amount in PHP.
+   */
+  quotationAmount?: number | null;
+  /**
+   * Confidential notes for internal use only.
+   */
+  internalNotes?: string | null;
+  /**
+   * Automatically maintained history of inquiry status changes.
+   */
+  statusHistory?:
+    | {
+        previousStatus?: ('new' | 'contacted' | 'quotation-sent' | 'approved' | 'closed') | null;
+        newStatus: 'new' | 'contacted' | 'quotation-sent' | 'approved' | 'closed';
+        changedAt: string;
+        changedBy?: (number | null) | User;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -569,6 +637,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: number | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'inquiry-attachments';
+        value: number | InquiryAttachment;
+      } | null)
+    | ({
+        relationTo: 'inquiries';
+        value: number | Inquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -855,6 +931,53 @@ export interface TestimonialsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-attachments_select".
+ */
+export interface InquiryAttachmentsSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries_select".
+ */
+export interface InquiriesSelect<T extends boolean = true> {
+  referenceNumber?: T;
+  status?: T;
+  fullName?: T;
+  email?: T;
+  phone?: T;
+  location?: T;
+  privacyConsent?: T;
+  kitchenLayout?: T;
+  kitchenDesign?: T;
+  budget?: T;
+  requirements?: T;
+  attachments?: T;
+  assignedTo?: T;
+  quotationAmount?: T;
+  internalNotes?: T;
+  statusHistory?:
+    | T
+    | {
+        previousStatus?: T;
+        newStatus?: T;
+        changedAt?: T;
+        changedBy?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

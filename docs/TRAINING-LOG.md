@@ -366,3 +366,35 @@ Lesson 14 — Testimonials Collection.
 ### Next lesson
 
 Lesson 15 — Inquiries and Quotation Management.
+
+## Lesson 15 — Inquiry Management and Email Integration
+
+**Status:** Completed — Proof of Concept
+
+### Implemented
+- Inquiry and private attachment collections.
+- Automatic inquiry reference generation.
+- Inquiry status tracking and history.
+- Custom quotation submission API.
+- Server-side validation using Zod.
+- Honeypot and development rate limiting.
+- Mailpit and Nodemailer integration.
+- Reusable branded email templates.
+- Customer confirmation and staff notifications.
+- Email failure handling.
+
+### Key Learnings
+- Custom API endpoints in Next.js and Payload CMS.
+- Separation of business logic through reusable services.
+- Server-side input validation and access control.
+- Transactional email integration.
+- Local email testing using Docker and Mailpit.
+
+### Deferred Enhancements
+- Public customer file uploads.
+- Production-grade rate limiting and bot protection.
+- Private cloud file storage.
+- Background email jobs and retry mechanisms.
+- Comprehensive automated testing.
+
+These enhancements are deferred to keep the project aligned with the professional growth roadmap and proof-of-concept objectives.

@@ -62,3 +62,6 @@ coverage/
 
 # Automated test uploads
 /tests/.tmp/
+
+# Private customer attachments
+/private/
