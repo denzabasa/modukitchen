@@ -499,3 +499,121 @@ Successfully connected Payload CMS to the Next.js frontend, enabling content edi
 - Conditional rendering.
 - Reusable React components.
 - Differences between block-driven and collection-driven frontend architecture.
+
+
+## Lesson 23 — Claude AI and Skills
+
+**Status:** Configuration Completed
+**Practical Verification:** Pending
+
+### Objectives
+
+- Understand AI-assisted software engineering.
+- Establish persistent AI project context.
+- Create reusable Claude Skills.
+- Configure AI permission controls.
+- Establish a human-in-the-loop development workflow.
+
+### Implemented
+
+#### Project Context
+
+- Extended the existing CLAUDE.md configuration.
+- Preserved the built-in Payload CMS Skill.
+- Documented application architecture.
+- Established coding and security standards.
+- Defined AI-assisted development conventions.
+- Documented business requirements and limitations.
+
+#### Custom Claude Skills
+
+Created four reusable project-specific Skills:
+
+1. Project Review
+   - Architecture assessment
+   - Code quality review
+   - Security assessment
+   - Performance recommendations
+
+2. Feature Development
+   - Requirements analysis
+   - Repository investigation
+   - Implementation planning
+   - Human approval workflow
+   - Implementation and verification
+
+3. Payload Collection
+   - Content modelling
+   - Relationship design
+   - Lifecycle hooks
+   - Editorial workflows
+   - Role-based access control
+
+4. Release Check
+   - Code quality verification
+   - Functional readiness
+   - Security assessment
+   - Infrastructure assessment
+   - Deployment readiness
+
+#### Permission Configuration
+
+- Created shared Claude Code settings.
+- Configured Plan Mode as the default.
+- Established allow, ask and deny rules.
+- Restricted sensitive file access.
+- Restricted destructive Git and Docker operations.
+- Restricted AI-initiated pushes and deployments.
+- Excluded personal Claude settings from Git.
+- Validated JSON configuration syntax.
+
+### Key Learnings
+
+- Conversational AI versus agentic coding assistants.
+- Persistent project context using CLAUDE.md.
+- Reusable development workflows using SKILL.md.
+- Project-level and local permission configuration.
+- Human-in-the-loop software engineering.
+- AI-assisted architecture and security reviews.
+- AI-assisted feature planning and implementation.
+- Release readiness assessment.
+- Applying AI-assisted workflows to existing Drupal projects.
+
+### Practical Verification
+
+Claude Code configuration has been prepared locally.
+
+Live Skill execution and permission enforcement
+verification are deferred until authenticated Claude
+Code access is available on the work laptop.
+
+### Professional Application
+
+The established workflows can be adapted to:
+
+- Drupal custom module development.
+- Drupal core and PHP upgrades.
+- Headless Drupal and GraphQL development.
+- Next.js application development.
+- Website performance optimisation.
+- Security and architecture reviews.
+- Upsun deployment readiness assessments.
+
+### Deferred Enhancements
+
+- Live Claude Code execution.
+- Model Context Protocol integrations.
+- Specialised subagents.
+- Automated development hooks.
+- Advanced sandbox configuration.
+- AI-assisted CI/CD workflows.
+
+### Milestone
+
+Established a version-controlled AI-assisted software
+engineering framework combining persistent project
+knowledge, reusable Skills, permission controls and
+human approval workflows.
+
+The configuration is ready for practical evaluation
+on an authenticated Claude Code environment.

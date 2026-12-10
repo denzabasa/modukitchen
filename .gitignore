@@ -65,3 +65,6 @@ coverage/
 
 # Private customer attachments
 /private/
+
+# Claude Code local settings
+.claude/settings.local.json
