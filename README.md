@@ -1,67 +1,172 @@
-# Payload Blank Template
 
-This template comes configured with the bare minimum to get started on anything you need.
+# ModuKitchen
 
-## Quick start
+A modern full-stack CMS and lead-generation website
+built using Payload CMS, Next.js and PostgreSQL.
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+ModuKitchen was developed as a professional growth
+proof of concept to explore modern CMS architecture,
+full-stack development and AI-assisted engineering.
 
-## Quick Start - local setup
+## Project Objectives
 
-To spin up this template locally, follow these steps:
+- Explore modern alternatives to traditional CMS platforms.
+- Develop a code-first content management architecture.
+- Build a full-stack application using Next.js.
+- Implement business-oriented application workflows.
+- Establish reusable AI-assisted development practices.
 
-### Clone
+## Technology Stack
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+| Technology | Purpose |
+|---|---|
+| Payload CMS 3 | Content management |
+| Next.js 16 | Full-stack application |
+| React 19 | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS 4 | Styling and design system |
+| PostgreSQL 16 | Relational database |
+| Docker Compose | Local infrastructure |
+| Mailpit | Local email testing |
+| Vitest | Unit and integration testing |
+| Playwright | End-to-end testing |
+| Claude Code | AI-assisted development configuration |
+| GitHub | Version control |
 
-### Development
+## Features
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+### Public Website
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+- CMS-managed homepage and dynamic pages.
+- Project portfolio with category filtering.
+- Individual project detail pages.
+- Kitchen design catalogue.
+- Kitchen design detail pages.
+- Services and materials pages.
+- Responsive navigation and layouts.
+- Customer quotation form.
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+### Content Management
 
-#### Docker (Optional)
+- Eleven Payload collections.
+- Three global configurations.
+- Four reusable page builder blocks.
+- Draft and published content.
+- Media management.
+- Relationship-based content modelling.
+- Role-based access control.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+### Business Workflows
 
-To do so, follow these steps:
+- Customer inquiry submission.
+- Server-side input validation.
+- Unique inquiry reference numbers.
+- Inquiry status management.
+- Status history tracking.
+- Quotation amount management.
+- Customer confirmation emails.
+- Staff notification emails.
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+### AI-Assisted Development
 
-## How it works
+- Persistent project context using CLAUDE.md.
+- Built-in Payload CMS Skill.
+- Custom Project Review Skill.
+- Custom Feature Development Skill.
+- Custom Payload Collection Skill.
+- Custom Release Check Skill.
+- Shared Claude permission configuration.
+- Human-in-the-loop development workflow.
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+Live Claude Code execution remains pending.
 
-### Collections
+## Getting Started
 
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+### Prerequisites
 
-- #### Users (Authentication)
+- Node.js 24
+- pnpm 10
+- Docker and Docker Compose
+- Git
 
-  Users are auth-enabled collections that have access to the admin panel.
+### Installation
 
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+1. Clone the repository.
+2. Install the required Node.js version.
+3. Install dependencies using pnpm install.
+4. Configure local environment variables.
+5. Start PostgreSQL and Mailpit using Docker Compose.
+6. Start the application using pnpm dev.
+7. Provision an administrator account.
+8. Populate the required CMS content and media.
 
-- #### Media
+A fresh installation requires verification of the
+initial administrator provisioning process.
 
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+The homepage requires a published Pages document
+with the slug "home".
 
-### Docker
+## Local Services
 
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+| Service | Address |
+|---|---|
+| Website | http://localhost:3000 |
+| Payload Admin | http://localhost:3000/admin |
+| PostgreSQL | localhost:5433 |
+| Mailpit SMTP | localhost:1030 |
+| Mailpit Dashboard | http://localhost:8030 |
 
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+## Development Commands
 
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+- pnpm dev
+- pnpm check
+- pnpm build
+- pnpm generate:types
+- pnpm generate:importmap
+- pnpm test:unit
+- pnpm test:int
+- pnpm test:e2e
 
-## Questions
+Integration and end-to-end tests must use the
+isolated test database.
 
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+## Documentation
+
+- docs/PROJECT.md
+- docs/ARCHITECTURE.md
+- docs/ROADMAP.md
+- docs/WORKFLOW.md
+- docs/TRAINING-LOG.md
+- docs/AI-DEVELOPMENT.md
+- docs/DEPLOYMENT.md
+
+## Project Status
+
+Functional local proof of concept.
+
+The project is intended for technical demonstration
+and professional development.
+
+It is not currently intended for commercial
+production use.
+
+## Known Limitations
+
+- Production quotation submissions are disabled.
+- Production-grade rate limiting is pending.
+- Bot protection is pending.
+- Production media storage is pending.
+- Production email configuration is pending.
+- Database migration and provisioning workflows
+  require verification.
+- Public inquiry attachment uploads are deferred.
+- Comprehensive regression testing is deferred.
+- Live Claude Code verification is deferred.
+
+## Author
+
+Dennis Abasa
+
+Developed as part of a professional growth roadmap
+focused on modern CMS platforms, full-stack
+development and AI-assisted software engineering.
