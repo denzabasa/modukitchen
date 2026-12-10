@@ -473,3 +473,29 @@ Completed the core CMS content modelling phase of ModuKitchen. The project is re
 
 ### Milestone
 Successfully connected Payload CMS to the Next.js frontend, enabling content editors to manage website pages and layouts without modifying frontend source code.
+
+## Lesson 20 — Project Gallery and Detail Pages
+
+**Status:** Completed
+
+### Implemented
+- Collection-driven project gallery.
+- Server-side filtering by kitchen layout and style.
+- URL-based filter state.
+- Server-side pagination.
+- Dynamic project detail routes.
+- Project specifications and rich-text descriptions.
+- Project image galleries.
+- Related materials and finishes.
+- Related project recommendations.
+- Dynamic page metadata.
+- Published-content access enforcement.
+
+### Key Learnings
+- Dynamic Payload Local API queries.
+- Next.js searchParams and dynamic route parameters.
+- Server-side filtering and pagination.
+- Relationship population.
+- Conditional rendering.
+- Reusable React components.
+- Differences between block-driven and collection-driven frontend architecture.
