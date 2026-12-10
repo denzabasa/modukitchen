@@ -417,3 +417,59 @@ These enhancements are deferred to keep the project aligned with the professiona
 - Centralized website configuration.
 - CMS-driven navigation and branding.
 - Separation of public settings and private environment configuration.
+
+## Lesson 18 — Pages and Reusable Blocks
+
+**Status:** Completed
+
+### Implemented
+- Pages collection with draft and published states.
+- Automatic page slug generation.
+- Flexible block-based page builder.
+- Hero Block.
+- Content Block.
+- Featured Projects Block.
+- Call to Action Block.
+- Page-level SEO configuration.
+- Home and About Us pages.
+- Role-based content management.
+
+### Key Learnings
+- Payload Blocks compared with Drupal Paragraphs.
+- Code-first page builder architecture.
+- Reusable field configurations.
+- Dynamic collection-driven blocks.
+- Separation of content modelling and frontend presentation.
+- Type-safe content structures for React components.
+
+### Milestone
+
+Completed the core CMS content modelling phase of ModuKitchen. The project is ready for Next.js frontend development.
+
+## Lesson 19 — Next.js Frontend Layout and Homepage
+
+**Status:** Completed
+
+### Implemented
+- Server-side Payload Local API integration.
+- Reusable CMS query functions.
+- CMS-driven Header and Footer.
+- Responsive desktop and mobile navigation.
+- Reusable media, link and project card components.
+- Hero, Content, Featured Projects and CTA React components.
+- Dynamic block rendering.
+- CMS-driven homepage.
+- Dynamic CMS page routing.
+- Basic page metadata.
+
+### Key Learnings
+- React Server Components.
+- Payload Local API and access control.
+- Type-safe CMS integration.
+- Dynamic component rendering.
+- Lexical rich-text rendering.
+- Next.js App Router and dynamic routes.
+- Responsive Tailwind CSS implementation.
+
+### Milestone
+Successfully connected Payload CMS to the Next.js frontend, enabling content editors to manage website pages and layouts without modifying frontend source code.

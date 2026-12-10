@@ -21,6 +21,8 @@ import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 import { SiteSettings } from './globals/SiteSettings'
 
+import { Pages } from './collections/Pages'
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -47,6 +49,7 @@ export default buildConfig({
     Testimonials,
     InquiryAttachments,
     Inquiries,
+    Pages,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
