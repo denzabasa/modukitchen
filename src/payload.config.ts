@@ -61,6 +61,8 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    push: !isVercel && process.env.DISABLE_DB_PUSH !== 'true',
   }),
   email: isVercel
   ? undefined
