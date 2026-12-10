@@ -1,8 +1,10 @@
 
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../access/authenticated'
 import { getInquiryStoragePath } from '../utilities/getInquiryStoragePath'
+
+import { isAdmin } from '../access/isAdmin'
+import { isAdminOrSales } from '../access/isAdminOrSales'
 
 export const InquiryAttachments: CollectionConfig = {
   slug: 'inquiry-attachments',
@@ -24,10 +26,10 @@ export const InquiryAttachments: CollectionConfig = {
   },
 
   access: {
-    read: authenticated,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    read: isAdminOrSales,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
 
   fields: [],

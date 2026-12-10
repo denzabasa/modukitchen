@@ -2,6 +2,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../access/authenticated'
+import { isAdminOrEditor } from '../access/isAdminOrEditor'
 import {
   INQUIRY_BUDGET_OPTIONS,
   INQUIRY_STATUS_OPTIONS,
@@ -34,9 +35,9 @@ export const Inquiries: CollectionConfig = {
 
   access: {
     read: authenticated,
-    create: authenticated,
-    update: authenticated,
-    delete: authenticated,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
 
   hooks: {

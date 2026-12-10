@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { getMediaStoragePath } from '../utilities/getMediaStoragePath'
+import { isAdminOrEditor } from '../access/isAdminOrEditor'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -17,9 +18,9 @@ export const Media: CollectionConfig = {
 
   access: {
     read: () => true,
-    create: ({ req: { user } }) => Boolean(user),
-    update: ({ req: { user } }) => Boolean(user),
-    delete: ({ req: { user } }) => Boolean(user),
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
 
   fields: [

@@ -17,6 +17,10 @@ import { Testimonials } from './collections/Testimonials'
 import { InquiryAttachments } from './collections/InquiryAttachments'
 import { Inquiries } from './collections/Inquiries'
 
+import { Header } from './globals/Header'
+import { Footer } from './globals/Footer'
+import { SiteSettings } from './globals/SiteSettings'
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -27,6 +31,11 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  globals: [
+    Header,
+    Footer,
+    SiteSettings,
+  ],
   collections: [
     Users,
     Media,

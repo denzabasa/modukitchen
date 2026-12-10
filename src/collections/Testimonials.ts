@@ -1,5 +1,7 @@
 
 import type { CollectionConfig } from 'payload'
+import { isAdminOrEditor } from '../access/isAdminOrEditor'
+import { publishedOrEditor } from '../access/publishedOrEditor'
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
@@ -26,18 +28,10 @@ export const Testimonials: CollectionConfig = {
   defaultSort: 'sortOrder',
 
   access: {
-    read: ({ req: { user } }) => {
-      if (user) return true
-
-      return {
-        _status: {
-          equals: 'published',
-        },
-      }
-    },
-    create: ({ req: { user } }) => Boolean(user),
-    update: ({ req: { user } }) => Boolean(user),
-    delete: ({ req: { user } }) => Boolean(user),
+    read: publishedOrEditor,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
 
   fields: [

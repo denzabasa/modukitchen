@@ -1,6 +1,9 @@
 import type { CollectionConfig } from 'payload'
 import { generateSlug } from '../hooks/generateSlug'
 
+import { isAdminOrEditor } from '../access/isAdminOrEditor'
+import { activeOrEditor } from '../access/activeOrEditor'
+
 export const Categories: CollectionConfig = {
   slug: 'categories',
 
@@ -21,23 +24,10 @@ export const Categories: CollectionConfig = {
   },
 
   access: {
-    read: ({ req: { user } }) => {
-      if (user) {
-        return true
-      }
-
-      return {
-        isActive: {
-          equals: true,
-        },
-      }
-    },
-
-    create: ({ req: { user } }) => Boolean(user),
-
-    update: ({ req: { user } }) => Boolean(user),
-
-    delete: ({ req: { user } }) => Boolean(user),
+    read: activeOrEditor,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
   },
 
   hooks: {

@@ -1,9 +1,11 @@
 import { getPayload } from 'payload'
 import { assertTestDatabase } from './testEnv'
+import { USER_ROLES } from '../../src/constants/roles'
 
 export const testUser = {
   email: 'test-admin@modukitchen.example',
   password: 'ModuKitchen-Test-Admin-2026',
+  role: USER_ROLES.ADMIN,
 }
 
 export async function seedTestUser(): Promise<void> {
@@ -26,6 +28,7 @@ export async function seedTestUser(): Promise<void> {
 
   await payload.create({
     collection: 'users',
+    overrideAccess: true,
     data: testUser,
   })
 }

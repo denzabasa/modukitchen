@@ -398,3 +398,22 @@ Lesson 15 — Inquiries and Quotation Management.
 - Comprehensive automated testing.
 
 These enhancements are deferred to keep the project aligned with the professional growth roadmap and proof-of-concept objectives.
+
+## Lesson 17 — Globals and Website Configuration
+
+**Status:** Completed
+
+### Implemented
+- Header Global with configurable navigation and CTA.
+- Footer Global with reusable navigation groups.
+- Site Settings Global with branding, contact information, social media and SEO settings.
+- Reusable navigation field configuration.
+- Administrator-only configuration management.
+- Public REST and GraphQL access to website settings.
+
+### Key Learnings
+- Differences between Payload Collections and Globals.
+- Reusable field configurations.
+- Centralized website configuration.
+- CMS-driven navigation and branding.
+- Separation of public settings and private environment configuration.
