@@ -89,6 +89,7 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       enabled: isVercel,
+      alwaysInsertFields: true,
       collections: {
         media: true,
       },
