@@ -25,8 +25,8 @@ export async function Header() {
           typeof settings.logo === 'object' ? (
             <MediaImage
               media={settings.logo}
-              className="h-10 w-auto object-contain"
-              sizes="160px"
+              className="h-auto w-[160px] object-contain lg:w-[220px]"
+              sizes="(min-width: 1024px) 220px, 160px"
             />
           ) : (
             <span className="font-heading text-3xl font-semibold text-primary">
