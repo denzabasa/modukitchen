@@ -1,5 +1,6 @@
 
 import type { Metadata } from 'next'
+import { getSiteSettings } from '@/lib/queries'
 
 import {
   Inter,
@@ -34,6 +35,27 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings()
+
+  const favicon =
+    settings.favicon &&
+    typeof settings.favicon === 'object'
+      ? settings.favicon
+      : null
+
+  return {
+    ...(favicon?.url
+      ? {
+          icons: {
+            icon: favicon.url,
+            shortcut: favicon.url,
+          },
+        }
+      : {}),
+  }
+}
 
 export default function RootLayout({
   children,
