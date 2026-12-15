@@ -25,15 +25,6 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: {
-    default: 'ModuKitchen',
-    template: '%s | ModuKitchen',
-  },
-  description:
-    'Beautiful kitchens, designed for living.',
-}
-
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +37,11 @@ export async function generateMetadata(): Promise<Metadata> {
       : null
 
   return {
+    title: settings.defaultMetaTitle || 'ModuKitchen',
+    description:
+      settings.defaultMetaDescription ||
+      'Beautiful kitchens, designed for living.',
+
     ...(favicon?.url
       ? {
           icons: {
