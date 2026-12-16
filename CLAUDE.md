@@ -308,3 +308,34 @@ existing safeguards to address these limitations.
 - Provide practical and maintainable solutions.
 - Explain Drupal equivalents when helpful.
 - Never claim successful execution without evidence.
+
+
+## AI Development Workflows
+
+The project provides reusable workflows that coordinate
+existing Claude Skills.
+
+### Available Workflows
+
+- `/development-workflow <requirements>`
+
+  Coordinates requirements analysis, project review,
+  implementation planning, developer approval,
+  implementation, validation and release review.
+
+### Workflow Rules
+
+- Workflows must be explicitly invoked by developers.
+- Existing Skills remain independently available.
+- Workflows must respect project permission settings.
+- Implementation requires explicit developer approval.
+- Schema changes and migrations require separate approval.
+- Validation must use safe local environments.
+- Commits, pushes and deployments remain developer-controlled.
+
+### Recommended Usage
+
+Use individual Skills for focused tasks.
+
+Use the development workflow for features that require
+multiple development phases.
